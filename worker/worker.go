@@ -270,6 +270,13 @@ type (
 	// NOTE: Experimental
 	GVisorSandboxProvider = internal.GVisorSandboxProvider
 
+	// BubblewrapSandboxProvider creates sandboxes using bubblewrap (bwrap).
+	// Provides namespace-level isolation with lower latency and full FUSE
+	// compatibility. See BubblewrapSandboxProvider for details.
+	//
+	// NOTE: Experimental
+	BubblewrapSandboxProvider = internal.BubblewrapSandboxProvider
+
 	// TemplateStore resolves sandbox template IDs to host rootfs paths.
 	//
 	// NOTE: Experimental
