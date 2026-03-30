@@ -265,6 +265,21 @@ type (
 	// NOTE: Experimental
 	SandboxHostPort = internal.SandboxHostPort
 
+	// GVisorSandboxProvider creates gVisor-based sandboxes using runsc.
+	//
+	// NOTE: Experimental
+	GVisorSandboxProvider = internal.GVisorSandboxProvider
+
+	// TemplateStore resolves sandbox template IDs to host rootfs paths.
+	//
+	// NOTE: Experimental
+	TemplateStore = internal.TemplateStore
+
+	// LocalTemplateStore looks up templates as subdirectories of a base path.
+	//
+	// NOTE: Experimental
+	LocalTemplateStore = internal.LocalTemplateStore
+
 	// PollerBehavior is used to configure the behavior of the poller.
 	PollerBehavior = internal.PollerBehavior
 
