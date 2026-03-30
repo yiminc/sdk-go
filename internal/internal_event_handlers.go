@@ -747,6 +747,13 @@ func (wc *workflowEnvironmentImpl) ExecuteActivity(parameters ExecuteActivityPar
 	scheduleTaskAttr.UseWorkflowBuildId = determineInheritBuildIdFlagForCommand(
 		parameters.VersioningIntent, wc.workflowInfo.TaskQueueName, parameters.TaskQueueName)
 	scheduleTaskAttr.Priority = parameters.Priority
+	if parameters.WorkspaceOptions != nil {
+		scheduleTaskAttr.WorkspaceId = parameters.WorkspaceOptions.ID
+		scheduleTaskAttr.WorkspaceAccessMode = parameters.WorkspaceOptions.AccessMode
+	}
+	if parameters.SandboxOptions != nil {
+		scheduleTaskAttr.SandboxOptions = sandboxOptionsToProto(parameters.SandboxOptions)
+	}
 
 	startMetadata, err := buildUserMetadata(parameters.Summary, "", wc.dataConverter)
 	if err != nil {

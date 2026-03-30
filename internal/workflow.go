@@ -2585,6 +2585,8 @@ func WithActivityOptions(ctx Context, options ActivityOptions) Context {
 	eap.VersioningIntent = options.VersioningIntent
 	eap.Priority = convertToPBPriority(options.Priority)
 	eap.Summary = options.Summary
+	eap.WorkspaceOptions = options.WorkspaceOptions
+	eap.SandboxOptions = options.SandboxOptions
 	return ctx1
 }
 
